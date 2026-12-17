@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+.venv/
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/.jwt_secret
+uploads/halls/*
+!uploads/halls/.gitkeep
+.pytest_cache/

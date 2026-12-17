@@ -1,0 +1,121 @@
+COLLEGE LAB - FLASK PROJECT SETUP GUIDE
+
+Technology: HTML, CSS, JavaScript, Python Flask and SQLite.
+
+STEP 1: Download the project
+
+Download the GitHub ZIP, extract it to an accessible drive, and open the
+extracted folder in VS Code. Open the terminal using Ctrl + backtick.
+
+STEP 2: Check Python and pip
+
+    python --version    expected Python 3.13.0
+    python -m pip --version
+
+If Python is not recognized, try py –version and use py instead of
+python in the remaining commands. If pip is missing, try:
+
+    python -m ensurepip --upgrade
+
+STEP 3: Open the backend folder
+
+    cd backend
+    dir
+
+Check that app.py and requirements.txt exist. If app.py is in the
+project root, stay in that folder instead.
+
+STEP 4: Install required packages
+
+Recommended (if requirements.txt exists):
+
+    python -m pip install -r requirements.txt
+
+If administrator permissions are restricted, try:
+
+    python -m pip install --user -r requirements.txt
+
+If requirements.txt is missing, install Flask and any other packages
+your project imports:
+
+    python -m pip install flask flask-cors
+
+If JWT authentication is used:
+
+    python -m pip install flask-jwt-extended
+
+SQLite is included with Python; no separate installation is required.
+
+STEP 5: Verify installation
+
+    python -m pip list
+    python -c "import flask, sqlite3; print('Flask and SQLite are ready')"
+
+STEP 6: Configure the project
+
+If the project requires a .env file, create it using its .env.example or
+setup instructions. Run any required database initialization or admin
+setup commands documented by the project. These vary by project.
+
+STEP 7: Run the backend
+
+    python app.py
+
+Example output: Running on http://127.0.0.1:5000
+
+Keep the terminal open. The actual port may differ.
+
+STEP 8: Run the frontend
+
+Open the frontend folder and double-click index.html, or copy its path
+into Chrome. Example: file:///U:/Project-main/frontend/index.html
+
+Ensure the JavaScript API URL matches the Flask backend, for example
+http://127.0.0.1:5000. The backend must support the appropriate CORS
+configuration. If opening the HTML directly fails because of browser
+restrictions, open a second terminal in the frontend folder and run:
+
+    python -m http.server 8000
+
+Then open http://127.0.0.1:8000 in the browser. The backend must allow
+this frontend origin.
+
+STEP 9: Test the project
+
+Check login, registration, data creation, editing and other project
+features. Confirm that data persists after restarting the backend.
+
+COMMON ERRORS
+
+-   Python not recognized: try py –version.
+-   pip not recognized: use python -m pip.
+-   No module named flask: install Flask in the same Python environment.
+-   Permission denied: try –user, or ask the lab administrator.
+-   Failed to fetch: check backend status, API URL and CORS.
+-   No such table: run the project’s database initialization
+    instructions.
+-   Package download failed: check internet access or ask the lab
+    administrator.
+-   Port already in use: stop the other server or configure a different
+    port and update the frontend API URL.
+
+QUICK COMMANDS - FIRST TIME SETUP
+
+    python --version
+    python -m pip --version
+    cd backend
+    python -m pip install -r requirements.txt
+    python app.py
+
+QUICK COMMANDS - EVERYDAY USE
+
+    cd backend
+    python app.py
+
+Open index.html in the browser. Press Ctrl+C in the backend terminal to
+stop the server.
+
+NOTE: These instructions assume a Windows lab computer and a Flask
+project with app.py. Exact dependencies, folder names, configuration and
+database setup may differ between projects. No Node.js, XAMPP or
+separate SQLite server is needed for this stack.

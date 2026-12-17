@@ -1,0 +1,48 @@
+/* Small stroke icons share one coordinate system and inherit their text colour. */
+(() => {
+  "use strict";
+  const shapes = {
+    home: '<path d="m3 10 9-7 9 7v10H6V10m3 10v-7h6v7"/>',
+    building: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h1m4 0h1m-6 4h1m4 0h1m-4 7v-4h4v4"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m3 0h2"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a6.5 6.5 0 0 1 13 0v2m1-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v1"/>',
+    user: '<circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
+    'arrow-right':'<path d="M3 12h17m-7-7 7 7-7 7"/>', 'arrow-left':'<path d="M21 12H4m7 7-7-7 7-7"/>',
+    'arrow-up-right':'<path d="M5 19 19 5M7 5h12v12"/>',
+    'chevron-right':'<path d="m9 5 7 7-7 7"/>', 'chevron-left':'<path d="m15 5-7 7 7 7"/>', 'chevron-down':'<path d="m5 9 7 7 7-7"/>',
+    menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>',
+    x:'<path d="m5 5 14 14M19 5 5 19"/>', plus:'<path d="M12 4v16M4 12h16"/>',
+    edit:'<path d="m4 16 12-12 4 4L8 20l-5 1zM13 7l4 4"/>', trash:'<path d="M3 6h18m-15 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/>',
+    check:'<path d="m4 12 5 5L20 6"/>', 'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/>',
+    ban:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>', chart:'<path d="M3 3v18h18M7 17v-5m5 5V7m5 10v-8"/>',
+    logout:'<path d="M10 4H4v16h6m-1-8h12l-5-5m5 5-5 5"/>', phone:'<path d="m4 3 4-.3 2 5-2.5 2a17 17 0 0 0 6.5 6.5l2-2.5 5 2-.3 4C13.5 24 0 10.5 4 3Z"/>',
+    mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    briefcase:'<rect x="2.5" y="7" width="19" height="14" rx="2"/><path d="M8 7V4h8v3M3 12q9 5 18 0"/>',
+    print:'<path d="M6 9V3h12v6M6 17H3v-7h18v7h-3"/><path d="M6 14h12v7H6z"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>',
+    eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    filter:'<path d="M3 6h6m5 0h7M3 18h12m5 0h1M3 12h2m5 0h11"/><circle cx="11.5" cy="6" r="2"/><circle cx="7.5" cy="12" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+    image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.6"/><path d="m4 18 5-5 3 3 5-7 4 6"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-1 2-3 1-2 3 1 3-1 3 2 3 3 1 1 2h4l1-2 3-1 2-3-1-3 1-3-2-3-3-1-1-2z"/>',
+    leaf:'<path d="M20 3C10 2 4 6 4 13a6 6 0 0 0 6 6C17 19 20 12 20 3ZM3 21l11-12"/>',
+    heart:'<path d="M12 21 3.8 13c-5.1-6 2.8-14.1 8.2-6.7C17.6-1 25.2 7 20.2 13Z"/>',
+    sparkles:'<path d="m12 3 1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM20 1v4m-2-2h4"/>',
+    receipt:'<path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h8"/>',
+    download:'<path d="M12 3v12l-5-5m5 5 5-5M4 17v4h16v-4"/>',
+    flower:'<path d="M12 8c-5-9-11 2-4 4-9 5 2 11 4 4 5 9 11-2 4-4 9-5-2-11-4-4Z"/><circle cx="12" cy="12" r="2"/>',
+    ring:'<circle cx="12" cy="14.5" r="6.7"/><path d="m9 3 6 0 1.4 2L12 9 7.6 5z"/>',
+    cake:'<path d="M3 21h18M5 21v-9h14v9M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M8 12V8m4 4V8m4 4V8M8 5h.01M12 4h.01M16 5h.01"/>',
+    shield:'<path d="m12 2 8 4v6c0 5-5 8-8 10-3-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/>',
+    snow:'<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3m-6 16 3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M6 19l1-4-4-1m18-4-4-1 1-4"/>',
+    car:'<path d="m4 12 2-6h12l2 6 1 2v5H3v-5zM4 12h16M5 19v2m14-2v2M6 15h2m8 0h2"/>',
+    dining:'<path d="M5 3v6q3 3 6 0V3M8 3v18m11 0V3q-5 3-4 10h4"/>',
+    bed:'<path d="M3 20V5m0 11h18v4M4 10h6v6m0-7h8q3 0 3 3v4"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+    lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+  };
+  window.hallBookIcon = (name, size = 20) => '<svg width="' + Number(size) + '" height="' + Number(size) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (shapes[name] || shapes.building) + '</svg>';
+})();

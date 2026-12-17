@@ -1,0 +1,18 @@
+:root {
+  --green: #173f35;
+  --green-dark: #102e26;
+  --gold: #c6a15b;
+  --gold-dark: #86672d;
+  --ivory: #faf8f3;
+  --white: #fff;
+  --ink: #1f2937;
+  --muted: #656c69;
+  --line: #e2dfd7;
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+  --heading: "Baskerville Old Face", Baskerville, "Palatino Linotype", Georgia, serif;
+  --body: "Segoe UI", Arial, sans-serif;
+  --shadow: 0 8px 26px rgba(26, 43, 34, .07);
+  --container: 1280px;
+}
